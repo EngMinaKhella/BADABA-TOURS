@@ -1,83 +1,10 @@
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],config=window.BADA_CONFIG||{};
+$('#year').textContent=new Date().getFullYear();const menuToggle=$('.menu-toggle');menuToggle.addEventListener('click',()=>{const o=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(o));$('.nav').classList.toggle('nav-open',o)});$$('.nav a').forEach(a=>a.addEventListener('click',()=>{$('.nav').classList.remove('nav-open');menuToggle.setAttribute('aria-expanded','false')}));
+function bindFilters(){$$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.trip-card').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)}))}bindFilters();
+$('#quick-search').addEventListener('click',()=>{const d=$('#quick-destination').value,t=$('#quick-type').value;if(d)$('select[name="destination"]').value=d;if(t)$('textarea[name="notes"]').value=`نوع الرحلة المفضل: ${t}`});$$('.destination-card').forEach(c=>c.addEventListener('click',()=>{$('select[name="destination"]').value=c.dataset.place}));
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadTrips(){if(!config.supabaseUrl||!config.supabaseAnonKey)return;try{const r=await fetch(`${config.supabaseUrl}/rest/v1/trips?select=*&is_published=eq.true&order=created_at.desc`,{headers:{apikey:config.supabaseAnonKey,Authorization:`Bearer ${config.supabaseAnonKey}`}});if(!r.ok)return;const trips=await r.json();if(!trips.length)return;const grid=$('.trip-grid');grid.replaceChildren(...trips.map(t=>{const photos=Array.isArray(t.image_urls)?t.image_urls:[],card=document.createElement('article');card.className='trip-card';card.dataset.category=t.category||'culture';const more=photos.slice(1).map(src=>'<img loading="lazy" src="'+esc(src)+'" alt="صورة إضافية من '+esc(t.title)+'">').join('');card.innerHTML='<div class="trip-cover"><img loading="lazy" alt="'+esc(t.title)+'" src="'+esc(photos[0]||'assets/badabatours-logo.jpg')+'"><span class="trip-tag">'+esc(t.tag||'رحلة جديدة')+'</span><span class="trip-time">◷ '+esc(t.duration||'حسب الطلب')+'</span></div>'+(more?'<div class="trip-gallery">'+more+'</div>':'')+'<div class="trip-body"><small>'+esc(t.destination)+'</small><h3>'+esc(t.title)+'</h3><div class="trip-meta"><span>'+esc(t.details||'برنامج مرن')+'</span></div><div class="trip-bottom"><span>'+esc(t.price_text||'السعر حسب الطلب')+'</span><a href="#contact" aria-label="إبداء الاهتمام برحلة '+esc(t.title)+'">←</a></div></div>';card.querySelector('a').addEventListener('click',()=>{$('select[name="destination"]').value=t.destination;$('#inquiry-form').dataset.trip=t.title});return card}));bindFilters()}catch{console.info('تعذر تحميل الرحلات المنشورة')}}loadTrips();
+async function saveInquiry(d){const r=await fetch(`${config.supabaseUrl.replace(/\/$/,'')}/rest/v1/inquiries`,{method:'POST',headers:{'Content-Type':'application/json',apikey:config.supabaseAnonKey,Authorization:`Bearer ${config.supabaseAnonKey}`,'Prefer':'return=minimal'},body:JSON.stringify(d)});if(!r.ok)throw Error('تعذر تسجيل الطلب')}
+async function notifyOwner(d){const r=await fetch(`${config.supabaseUrl}/functions/v1/notify-inquiry`,{method:'POST',headers:{'Content-Type':'application/json',apikey:config.supabaseAnonKey,Authorization:`Bearer ${config.supabaseAnonKey}`},body:JSON.stringify(d)});return r.ok}
+$('#inquiry-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=$('.form-submit',f),s=$('.form-status',f),d=Object.fromEntries(new FormData(f));d.travelers=Number(d.travelers||1);d.trip_title=f.dataset.trip||'';b.disabled=true;b.textContent='جارٍ إرسال طلبك…';s.textContent='';try{await saveInquiry(d);let mailed=false;try{mailed=await notifyOwner(d)}catch{}s.textContent=mailed?'وصلنا طلبك وسنتواصل معك قريباً.':'تم تسجيل طلبك، لكن تعذر إرسال إشعار البريد حالياً.';f.reset();delete f.dataset.trip}catch{s.textContent='لم نتمكن من تسجيل الطلب الآن. حاول مرة أخرى.';s.style.color='#a33'}finally{b.disabled=false;b.innerHTML='ابعت طلب اهتمام <span>←</span>'}});
 
-$('#year').textContent = new Date().getFullYear();
-
-const menuToggle = $('.menu-toggle');
-menuToggle.addEventListener('click', () => {
-  const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-  menuToggle.setAttribute('aria-expanded', String(open));
-  $('.nav').classList.toggle('nav-open', open);
-});
-$$('.nav a').forEach(link => link.addEventListener('click', () => {
-  $('.nav').classList.remove('nav-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
-
-$$('.filter').forEach(button => button.addEventListener('click', () => {
-  $$('.filter').forEach(item => item.classList.remove('active'));
-  button.classList.add('active');
-  const category = button.dataset.filter;
-  $$('.trip-card').forEach(card => {
-    card.hidden = category !== 'all' && card.dataset.category !== category;
-  });
-}));
-
-$('#quick-search').addEventListener('click', () => {
-  const destination = $('#quick-destination').value;
-  const type = $('#quick-type').value;
-  if (destination) $('select[name="destination"]').value = destination;
-  if (type) $('textarea[name="notes"]').value = `نوع الرحلة المفضل: ${type}`;
-});
-
-$$('.destination-card').forEach(card => card.addEventListener('click', () => {
-  $('select[name="destination"]').value = card.dataset.place;
-}));
-
-async function saveInquiry(data) {
-  const { supabaseUrl, supabaseAnonKey } = window.BADA_CONFIG || {};
-  if (!supabaseUrl || !supabaseAnonKey) return false;
-  const response = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/inquiries`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: supabaseAnonKey,
-      Authorization: `Bearer ${supabaseAnonKey}`,
-      Prefer: 'return=minimal'
-    },
-    body: JSON.stringify(data)
-  });
-  if (!response.ok) throw new Error('تعذر حفظ الطلب في قاعدة البيانات');
-  return true;
-}
-
-$('#inquiry-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = $('.form-submit', form);
-  const status = $('.form-status', form);
-  const data = Object.fromEntries(new FormData(form));
-  data.travelers = Number(data.travelers || 1);
-  const text = [
-    'مرحباً BADABATOURS، عايز أستفسر عن رحلة.',
-    `الاسم: ${data.name}`,
-    `رقم الموبايل: ${data.phone}`,
-    `الوجهة: ${data.destination}`,
-    `عدد المسافرين: ${data.travelers}`,
-    data.notes ? `تفاصيل: ${data.notes}` : ''
-  ].filter(Boolean).join('\n');
-  // Open synchronously from the submit gesture so browsers do not block the WhatsApp tab.
-  const whatsappTab = window.open('about:blank', '_blank');
-  if (whatsappTab) whatsappTab.location.href = `https://wa.me/20109320891?text=${encodeURIComponent(text)}`;
-  button.disabled = true;
-  button.innerHTML = 'لحظة واحدة…';
-  try {
-    let saved = false;
-    try { saved = await saveInquiry(data); }
-    catch (error) { console.warn(error); }
-    status.textContent = saved ? 'تم تسجيل طلبك وفتح واتساب لإرسال التفاصيل.' : whatsappTab ? 'واتساب جاهز برسالتك. اضغط إرسال لإتمام التواصل.' : 'المتصفح منع فتح واتساب. استخدم زر واتساب العائم أو أعد المحاولة.';
-  } finally {
-    button.disabled = false;
-    button.innerHTML = 'ابعت طلبك على واتساب <span>←</span>';
-  }
-});
