@@ -9,7 +9,7 @@ Arabic, responsive tourism agency website for BADABATOURS, with trip listings, m
 
 ## Contact details
 
-- Calls: 01093200891 (tel:+201093200891)
+- Calls: 01228881845 (tel:+201228881845)
 - WhatsApp: 01093200891 (https://wa.me/201093200891)
 - Facebook: https://www.facebook.com/profile.php?id=61552817503911
 
