@@ -28,3 +28,12 @@ A Supabase Edge Function named `notify-inquiry` sends email notifications to `mi
 ## Development
 
 Open `index.html` for a static preview; Google Fonts and remote images need internet access. The Supabase public publishable key is in `config.js`; database access is restricted by row-level security. Do not add a Supabase secret/service-role key to client-side files.
+
+## Sharm El Sheikh hotel booking
+
+- Hotel search: https://badaba-tours.vercel.app/hotels
+- Owner dashboard: https://badaba-tours.vercel.app/admin
+- Add hotels and multiple photos, room types, meal plans, base rates, and date-based seasonal rates in the owner dashboard.
+- Visitors can compare current catalog entries and send a booking request. The owner checks availability and confirms by contacting the guest; the site does not collect payment.
+- Hotel tables, public catalog-only read access, owner management access, and private booking-request access are set up with `supabase/hotels-bookings.sql`.
+- Seasonal styling changes automatically by calendar month, with a small Christmas accent in December.
