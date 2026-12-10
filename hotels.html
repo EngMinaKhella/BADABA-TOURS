@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092e38">
+  <meta name="description" content="قارن فنادق شرم الشيخ، اختار الغرفة والوجبات المناسبة، وأرسل طلب حجز ليؤكده فريق BADABATOURS.">
+  <title>فنادق شرم الشيخ | BADABATOURS</title>
+  <link rel="icon" href="assets/badabatours-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hotels.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> فنادق شرم الشيخ — اختار إقامتك واحنا نأكد الحجز</div>
+  <header class="header hotel-header">
+    <a class="brand" href="/" aria-label="BADABATOURS الصفحة الرئيسية"><img class="brand-logo" src="assets/badabatours-logo.jpg" alt=""><span class="brand-name">BADA<span>BA</span>TOURS<small>AGENCY · EGYPT</small></span></a>
+    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="القائمة الرئيسية"><a href="/">الرئيسية</a><a class="active" href="/hotels">فنادق شرم الشيخ</a><a href="/#trips">الرحلات</a><a href="/#contact">تواصل معنا</a></nav>
+    <a class="header-cta" href="#hotel-search">ابحث عن فندق <span>↙</span></a>
+  </header>
+  <main>
+    <section class="hotel-hero">
+      <div class="hotel-hero-bg" role="img" aria-label="شاطئ البحر الأحمر في شرم الشيخ"></div>
+      <div class="hotel-hero-shade"></div>
+      <div class="hotel-hero-content">
+        <div class="eyebrow light"><span></span> إقامة على مزاجك في شرم الشيخ</div>
+        <h1>اختار فندقك.<br><em>واحنا نرتب الباقي.</em></h1>
+        <p>قارن الغرف والوجبات والأسعار، وابعت طلب الحجز. فريق BADABATOURS هيراجع التوافر والسعر النهائي ويأكد لك التفاصيل.</p>
+        <a class="button button-gold" href="#hotel-search">شوف الفنادق المتاحة <span>←</span></a>
+      </div>
+    </section>
+    <section class="hotel-search section" id="hotel-search">
+      <div class="search-heading"><div class="eyebrow"><span></span> ابحث وقارن</div><h2>إقامتك في <em>شرم الشيخ</em></h2><p>الأسعار المعروضة تقديرية، والحجز لا يتأكد إلا بعد مراجعة المالك للتوافر والتكلفة النهائية.</p></div>
+      <form id="hotel-search-form" class="hotel-search-form">
+        <label>تاريخ الوصول<input type="date" name="check_in" required></label>
+        <label>تاريخ المغادرة<input type="date" name="check_out" required></label>
+        <label>عدد الضيوف<input type="number" name="guests" min="1" max="12" value="2" required></label>
+        <label>المنطقة<select name="area"><option value="">كل شرم الشيخ</option><option>خليج نعمة</option><option>نبق</option><option>رأس نصراني</option><option>الهضبة</option><option>سوهو سكوير</option></select></label>
+        <label>أقصى ميزانية لليلة<input type="number" name="budget" min="0" step="100" placeholder="اختياري"></label>
+        <button class="button button-dark">اعرض الفنادق <span>←</span></button>
+      </form>
+      <div class="hotel-results-head"><div><h2>فنادق شرم الشيخ</h2><p id="hotel-results-count">جاري تحميل الفنادق…</p></div><label class="sort-label">ترتيب حسب<select id="hotel-sort"><option value="recommended">الأقرب لطلبك</option><option value="price">السعر الأقل</option><option value="stars">الأعلى تقييمًا</option></select></label></div>
+      <div class="hotel-grid" id="hotel-grid" aria-live="polite"></div>
+      <div class="hotel-empty" id="hotel-empty" hidden><div class="empty-sun">✦</div><h3>بنجهز اختيارات الفنادق</h3><p>هتظهر هنا الفنادق والغرف أول ما يضيفها فريقنا. تقدر تستخدم المساعد عشان نعرف تفضيلاتك.</p><a class="text-link" href="#hotel-assistant">ساعدني أختار <span>←</span></a></div>
+    </section>
+    <section class="hotel-assistant-section" id="hotel-assistant">
+      <div class="assistant-copy"><div class="eyebrow light"><span></span> مساعد اختيار الفندق</div><h2>مش عارف تختار؟<br><em>نقارنهم مع بعض.</em></h2><p>جاوب على كام سؤال عن مواعيدك وميزانيتك ونوع الوجبة والمنطقة. المساعد يرتب الفنادق الموجودة حسب مدى مناسبتها لطلبك.</p><div class="assistant-points"><span>✓ مقارنة سعر الليلة</span><span>✓ توافق الوجبة والمنطقة</span><span>✓ اقتراحات من بيانات الفنادق</span></div></div>
+      <div class="assistant-card"><div class="assistant-top"><span class="assistant-avatar">✦</span><div><strong>مساعد BADABATOURS</strong><small>اسألنا عن أنسب إقامة ليك</small></div><span class="online-dot"></span></div><div class="assistant-message">أهلاً بيك! جاوب على الأسئلة دي عشان أقارن لك الفنادق اللي تناسب سفرك.</div>
+        <form id="assistant-form" class="assistant-form">
+          <div class="assistant-fields">
+            <label>الوصول<input type="date" name="check_in" required></label><label>المغادرة<input type="date" name="check_out" required></label>
+            <label>الضيوف<input type="number" name="guests" min="1" max="12" value="2" required></label>
+            <label>ميزانية الليلة<select name="budget"><option value="">بدون حد محدد</option><option value="2500">لحد ٢٥٠٠ ج.م</option><option value="4000">لحد ٤٠٠٠ ج.م</option><option value="7000">لحد ٧٠٠٠ ج.م</option><option value="12000">لحد ١٢٠٠٠ ج.م</option></select></label>
+            <label>الوجبة المفضلة<select name="meal"><option value="">أي نظام وجبات</option><option value="إقامة فقط">إقامة فقط</option><option value="إفطار">إفطار</option><option value="نصف إقامة">نصف إقامة</option><option value="شامل">شامل</option></select></label>
+            <label>المنطقة<select name="area"><option value="">كل شرم الشيخ</option><option>خليج نعمة</option><option>نبق</option><option>رأس نصراني</option><option>الهضبة</option><option>سوهو سكوير</option></select></label>
+          </div>
+          <button class="button button-dark">قارن واقترح الأنسب <span>←</span></button>
+          <p class="assistant-answer" id="assistant-answer" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="hotel-how section"><div class="eyebrow"><span></span> خطوات واضحة</div><h2>طلبك يوصلنا، <em>وإحنا نأكد لك.</em></h2><div class="hotel-steps"><article><b>01</b><h3>اختار فندق وغرفة</h3><p>راجع الصور ونوع الغرفة والوجبة والسعر التقديري.</p></article><article><b>02</b><h3>ابعت طلب الحجز</h3><p>اكتب بيانات التواصل ومواعيد الإقامة.</p></article><article><b>03</b><h3>المالك يراجع ويأكد</h3><p>نتواصل معاك لتأكيد التوافر والسعر النهائي قبل اعتماد الحجز.</p></article></div></section>
+  </main>
+  <dialog id="booking-dialog" class="booking-dialog"><form id="booking-form" method="dialog"><button type="button" class="dialog-close" id="booking-close" aria-label="إغلاق">×</button><div class="eyebrow"><span></span> طلب حجز جديد</div><h2>هنراجع طلبك ونتواصل معاك</h2><p id="booking-summary"></p><input type="hidden" name="hotel_id"><input type="hidden" name="room_type_id"><input type="hidden" name="check_in"><input type="hidden" name="check_out"><input type="hidden" name="guests"><input type="hidden" name="estimated_total"><input type="hidden" name="currency">
+      <label>الاسم<input name="guest_name" required minlength="2" autocomplete="name"></label><label>رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>البريد الإلكتروني (اختياري)<input name="guest_email" type="email" autocomplete="email"></label><label>ملاحظات<textarea name="notes" rows="3" placeholder="أي تفاصيل تحب نعرفها؟"></textarea></label><button class="button button-dark" id="booking-submit">إرسال طلب الحجز</button><p class="booking-status" id="booking-status" aria-live="polite"></p><small>هذا طلب حجز غير مؤكد؛ سنتواصل معك أولًا لتأكيد التوافر والسعر.</small></form></dialog>
+  <footer class="footer hotel-footer"><div class="footer-main"><a class="brand brand-footer" href="/"><img class="brand-logo" src="assets/badabatours-logo.jpg" alt=""><span class="brand-name">BADA<span>BA</span>TOURS<small>AGENCY · EGYPT</small></span></a><p>فنادق شرم الشيخ<br>بترتيب BADABATOURS.</p><div class="socials"><a href="https://www.facebook.com/profile.php?id=61552817503911" target="_blank" rel="noopener" aria-label="فيسبوك">f</a><a href="https://wa.me/201093200891" target="_blank" rel="noopener" aria-label="واتساب">◉</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> BADABATOURS AGENCY. كل الحقوق محفوظة.</span><a href="/">العودة للرئيسية ↑</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="hotels.js"></script>
+</body>
+</html>
+
