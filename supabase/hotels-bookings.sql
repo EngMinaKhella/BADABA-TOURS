@@ -93,7 +93,7 @@ create policy "Visitors submit hotel booking requests" on public.hotel_bookings 
   status='new'
   and char_length(trim(phone)) >= 7
   and exists(select 1 from public.hotels h where h.id=hotel_id and h.is_active)
-  and exists(select 1 from public.hotel_room_types r where r.id=room_type_id and r.hotel_id=hotel_id and r.is_active and guests <= r.occupancy)
+  and exists(select 1 from public.hotel_room_types r where r.id=room_type_id and r.hotel_id=public.hotel_bookings.hotel_id and r.is_active and public.hotel_bookings.guests <= r.occupancy)
 );
 drop policy if exists "Owners review hotel booking requests" on public.hotel_bookings;
 create policy "Owners review hotel booking requests" on public.hotel_bookings for select to authenticated using(public.is_site_owner());
